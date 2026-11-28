@@ -21,6 +21,15 @@ assert summary["minimum"] == 1
 assert summary["maximum"] == 4
 assert summary["range"] == 3
 
+assert module.summarize([1e308, 1e308])["range"] == 0.0
+
+try:
+    module.summarize([-1e308, 1e308])
+except ValueError as exc:
+    assert str(exc) == "range exceeds the supported float range"
+else:
+    raise AssertionError("an unrepresentable range should be rejected")
+
 try:
     module.summarize([])
 except ValueError as exc:

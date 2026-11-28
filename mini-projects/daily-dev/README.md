@@ -19,7 +19,7 @@ The purpose is simple: make small, real improvements regularly instead of creati
 - `jsonl-check.py` — validate JSON Lines/NDJSON one record at a time, reject non-standard numeric constants, and report invalid line numbers without echoing record contents, and handle excessively nested records without crashing.
 - `url-checker.py` — validate HTTP and HTTPS URLs, including host and port syntax, without making network requests; returns exit code `1` if any URL is invalid and `2` when no URLs are supplied.
 - `slugify.py` — convert text into lowercase, hyphen-separated URL slugs.
-- `stats.py` — calculate common descriptive statistics for numeric data, rejecting non-finite values.
+- `stats.py` — calculate common descriptive statistics for numeric data, rejecting non-finite values and ranges that overflow the supported float representation.
 - `temperature.py` — convert temperatures between Celsius, Fahrenheit, and Kelvin while rejecting values below absolute zero, non-finite inputs, and unrepresentable conversion results.
 - `text-stats.py` — report word, line, character, and non-whitespace counts.
 - `percent-change.py` — calculate percentage change between two numeric values, rejecting non-finite inputs, avoiding intermediate overflow for opposite-sign extreme values, and rejecting unrepresentable results.
@@ -42,7 +42,7 @@ The purpose is simple: make small, real improvements regularly instead of creati
 - `password-generator-test.py` — checks generated password length and required character classes, minimum-length validation, and CLI success/error exit codes.
 - `slugify-test.py` — checks punctuation and whitespace handling, accent normalization, empty input, and CLI argument/interactive input behavior.
 - `text-stats-test.py` — smoke tests for normal, multiline, and empty text input.
-- `stats-test.py` — checks descriptive statistics, empty-input handling, and rejection of NaN and infinite values.
+- `stats-test.py` — checks descriptive statistics, empty-input handling, rejection of NaN and infinite values, and unrepresentable ranges.
 - `percent-change-test.py` — checks positive, negative, zero-start, non-finite inputs, opposite-sign extreme values, and unrepresentable percentage results.
 - `unique-lines-test.py` — checks duplicate/blank-line removal, order preservation, and CLI stdin behavior.
 - `bytes-test.py` — checks byte conversion, fractional units, very large integers, and negative-input validation.

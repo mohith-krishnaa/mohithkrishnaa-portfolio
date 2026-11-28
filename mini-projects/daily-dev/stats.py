@@ -13,6 +13,10 @@ def summarize(values: list[float]) -> dict[str, int | float | list[float]]:
     if not all(isfinite(value) for value in values):
         raise ValueError("values must all be finite numbers")
 
+    data_range = max(values) - min(values)
+    if not isfinite(data_range):
+        raise ValueError("range exceeds the supported float range")
+
     return {
         "count": len(values),
         "mean": mean(values),
@@ -20,7 +24,7 @@ def summarize(values: list[float]) -> dict[str, int | float | list[float]]:
         "mode": multimode(values),
         "minimum": min(values),
         "maximum": max(values),
-        "range": max(values) - min(values),
+        "range": data_range,
     }
 
 
