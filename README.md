@@ -1,79 +1,121 @@
-# Mohith Krishnaa — Software Engineer & AI Builder
+# Daily Dev
 
-[![Live Site](https://img.shields.io/badge/Live%20Site-Cloudflare%20Pages-blue?style=flat-square&logo=cloudflare)](https://mohithkrishna.pages.dev)
-[![GitHub](https://img.shields.io/badge/GitHub-mohith--krishnaa-181717?style=flat-square&logo=github)](https://github.com/mohith-krishnaa)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-mohithkrishnaa-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/mohithkrishnaa)
+A collection of tiny developer utilities and experiments.
 
-> **Computer Science & Data Science** student based in Hyderabad, India. Focused on **AI Systems, Machine Learning Regressors, High-Concurrency Backends, Automated Scraping Pipelines, and High-Utility Developer Tools**.
+The purpose is simple: make small, real improvements regularly instead of creating meaningless commits just to fill the contribution graph.
 
----
+## Rules
 
-## 🌟 Featured Flagship Systems
+- Keep each change small enough to finish in one sitting.
+- Every commit should improve, document, test, or extend something.
+- Prefer useful utilities over empty placeholder changes.
+- Keep experiments dependency-free when practical.
 
-### ⚡ [VoltCast (Voltra)](https://voltra-iota.vercel.app)
-**AI-Powered Smart Electricity Bill Forecasting & Insights Engine**
-- **Tech Stack:** FastAPI, Scikit-Learn (`RandomForestRegressor`), React, Tailwind CSS, SQLite/PostgreSQL, JWT Auth.
-- **Highlights:** $R^2 \approx 0.97$ forecasting accuracy trained on 12,000+ physics-grounded synthetic records, progressive multi-tier utility slab tariffs (TNEB, BESCOM, MSEDCL), adaptive 5-day rolling MTD pace monitor, and interactive live What-If simulator.
-- **Repository:** [mohith-krishnaa/voltra](https://github.com/mohith-krishnaa/voltra)
+## Utilities
 
-### 🌱 [CropMarket](https://cropmarketapp.netlify.app/)
-**Smart Agritech Farming Decision-Support System**
-- **Tech Stack:** React, JavaScript, Recharts, Weather APIs, Netlify.
-- **Highlights:** Real-time mandi price trends, 7-day commodity trajectory visualizer, revenue estimation, multilingual interface, and voice-assisted controls.
-- **Repository:** [mohith-krishnaa/CropMarket](https://github.com/mohith-krishnaa/CropMarket)
+- `word-counter.py` — count words, characters, and logical lines across LF, CRLF, or CR text.
+- `password-generator.py` — generate passwords with the standard library's secure random generator; rejects lengths below four and returns a nonzero CLI status for invalid input.
+- `json-pretty.py` — format strict JSON from a file or stdin, rejecting non-standard NaN and infinity constants, reporting file/encoding errors cleanly, and handling excessively nested documents without a traceback.
+- `jsonl-check.py` — validate JSON Lines/NDJSON one record at a time, reject non-standard numeric constants, and report invalid line numbers without echoing record contents, and handle excessively nested records without crashing.
+- `url-checker.py` — validate HTTP and HTTPS URLs, including host and port syntax, without making network requests; returns exit code `1` if any URL is invalid and `2` when no URLs are supplied.
+- `slugify.py` — convert text into lowercase, hyphen-separated URL slugs.
+- `stats.py` — calculate common descriptive statistics for numeric data, rejecting non-finite values and ranges that overflow the supported float representation.
+- `temperature.py` — convert temperatures between Celsius, Fahrenheit, and Kelvin while rejecting values below absolute zero, non-finite inputs, and unrepresentable conversion results.
+- `text-stats.py` — report word, line, character, and non-whitespace counts.
+- `percent-change.py` — calculate percentage change between two numeric values, rejecting non-finite inputs, avoiding intermediate overflow for opposite-sign extreme values, and rejecting unrepresentable results.
+- `unique-lines.py` — remove duplicate and blank lines while preserving first-seen order.
+- `bytes.py` — convert byte counts into human-readable binary units using integer arithmetic, including values too large for floats.
+- `timestamp.py` — convert Unix timestamps to and from UTC ISO 8601 strings.
+- `iso-date.py` — normalize ISO 8601 date/time input to a consistent UTC representation.
+- `diff.py` — show a compact unified diff between two UTF-8 text files.
+- `file-hash.py` — calculate streaming SHA-256 checksums for files or binary stdin.
+- `csv-check.py` — inspect CSV headers and row widths, reporting inconsistent records without loading the whole file.
+- `env-check.py` — check `.env` assignment syntax and duplicate variable names without displaying values.
+- `zip-audit.py` — inspect ZIP member paths for traversal, absolute paths, Windows drive paths, symlink entries, duplicate normalized destinations, and file/directory path conflicts before extraction; it does not scan file contents for malware.
+- `run-tests.py` — run every dependency-free smoke test with a 30-second per-test timeout by default; supports a custom `--timeout` in seconds.
 
----
+## Tests
 
-## 🛠️ Project Portfolio
+- `word-counter-test.py` — checks word and character counts, trailing newlines, LF/CRLF/CR line endings, and stdin behavior.
+- `json-pretty-test.py` — checks sorted Unicode formatting, non-standard numeric constants, missing files, invalid UTF-8, extra arguments, excessively nested JSON, and CLI error handling.
+- `jsonl-check-test.py` — checks JSON values, blank and malformed lines, non-standard constants, UTF-8 BOMs, file errors, stdin, bounded error examples, and deeply nested records.
+- `password-generator-test.py` — checks generated password length and required character classes, minimum-length validation, and CLI success/error exit codes.
+- `slugify-test.py` — checks punctuation and whitespace handling, accent normalization, empty input, and CLI argument/interactive input behavior.
+- `text-stats-test.py` — smoke tests for normal, multiline, and empty text input.
+- `stats-test.py` — checks descriptive statistics, empty-input handling, rejection of NaN and infinite values, and unrepresentable ranges.
+- `percent-change-test.py` — checks positive, negative, zero-start, non-finite inputs, opposite-sign extreme values, and unrepresentable percentage results.
+- `unique-lines-test.py` — checks duplicate/blank-line removal, order preservation, and CLI stdin behavior.
+- `bytes-test.py` — checks byte conversion, fractional units, very large integers, and negative-input validation.
+- `temperature-test.py` — checks standard conversions, absolute-zero boundaries, non-finite inputs, and overflow handling for extreme finite values.
+- `timestamp-test.py` — checks Unix/ISO 8601 conversion, timezone offsets, negative fractional timestamps, and rejection of non-finite or out-of-range values.
+- `iso-date-test.py` — checks timezone-aware, UTC, and leap-day ISO 8601 input.
+- `line-ending-normalizer-test.py` — checks mixed line endings, LF/CRLF output, empty input, and invalid newline styles.
+- `diff-test.py` — checks added/removed lines, identical files, and missing final newlines in temporary-file diffs.
+- `file-hash-test.py` — checks empty and binary files, chunked hashing, stdin, multiple paths, and file errors.
+- `env-check-test.py` — checks comments, `export` assignments, invalid lines, duplicate keys, stdin, UTF-8 BOMs, empty files, and unreadable paths without exposing values.
+- `csv-check-test.py` — checks quoted and multiline fields, inconsistent rows, headerless input, UTF-8 BOMs, stdin, empty files, and malformed quoting.
+- `url-checker-test.py` — checks supported schemes, missing hosts, whitespace, malformed ports, malformed IPv6 authorities, and CLI exit codes for valid, invalid, and empty input.
+- `run-tests-test.py` — checks timeout parsing and verifies that a timed-out test is reported while later tests continue.
+- `zip-audit-test.py` — checks safe archives, POSIX and Windows traversal paths, duplicate normalized destinations, file/directory conflicts in both entry orders, symlink entries, and invalid ZIP handling.
 
-| Project | Domain | Tech Stack | Links |
-|---|---|---|---|
-| **[HealthAI Pro+](https://mohith-krishnaa.github.io/healthai-java-chatbot/)** | AI Healthcare Assistant | Java, Google Gemini API, HTTP, Caching | [Demo](https://mohith-krishnaa.github.io/healthai-java-chatbot/) · [Code](https://github.com/mohith-krishnaa/healthai-java-chatbot) |
-| **[Protobuf Hex Inspector](https://mohith-krishnaa.github.io/protobuf-hex-inspector/)** | Developer Tool / Binary Decoder | JavaScript (ES6+), BigInt, Protobuf Wire Types | [Demo](https://mohith-krishnaa.github.io/protobuf-hex-inspector/) · [Code](https://github.com/mohith-krishnaa/protobuf-hex-inspector) |
-| **[EduAI Platform](https://mohith-krishnaa.github.io/EduAI-Platform/)** | NLP Regulatory Retrieval | Web, NLP, Semantic Summarization | [Demo](https://mohith-krishnaa.github.io/EduAI-Platform/) · [Code](https://github.com/mohith-krishnaa/EduAI-Platform) |
-| **[Gamedia News Bot](https://t.me/GamediaNews_acn)** | Automation Pipeline | Python, BeautifulSoup4, Telegram Bot API | [Channel](https://t.me/GamediaNews_acn) · [Code](https://github.com/mohith-krishnaa/gamedianewsbot) |
-| **[Anime News Bot](https://t.me/AniTimesIsland_acn)** | Automation Pipeline | Python, Web Scraping, Deduplication | [Channel](https://t.me/AniTimesIsland_acn) · [Code](https://github.com/mohith-krishnaa/animenewsbotbymk) |
-| **Social Media Downloader** | Backend Microservice | Flask, Python, yt-dlp, REST API | [Code](https://github.com/mohith-krishnaa/socialmediadownloader) |
-| **[stegano.io](https://mohith-krishnaa.github.io/stegano.io/)** | Security / Steganography | HTML5 Canvas, JavaScript, LSB Algorithm | [Demo](https://mohith-krishnaa.github.io/stegano.io/) · [Code](https://github.com/mohith-krishnaa/stegano.io) |
-| **[FF Icon Extractor](https://mohith-krishnaa.github.io/Iconsextractor/)** | Frontend Utility | HTML, CSS, JavaScript | [Demo](https://mohith-krishnaa.github.io/Iconsextractor/) · [Code](https://github.com/mohith-krishnaa/Iconsextractor) |
-| **[Booyah Pass Asset Browser](https://mohith-krishnaa.github.io/Bpasset/)** | Asset Discovery | JavaScript, DOM APIs | [Demo](https://mohith-krishnaa.github.io/Bpasset/) · [Code](https://github.com/mohith-krishnaa/Bpasset) |
-| **AutoType-Clipboard** | Desktop Automation | AutoHotkey, Windows API | [Code](https://github.com/mohith-krishnaa/AutoType-Clipboard) |
+Run all smoke tests from the repository root with:
 
----
+```bash
+python mini-projects/daily-dev/run-tests.py
+```
 
-## 💻 Technical Matrix
+Set a different per-test timeout in seconds:
 
-- **Languages:** Python, Java, C++, JavaScript (ES6+), TypeScript, SQL, HTML5, CSS3
-- **AI & Machine Learning:** Google Gemini API, Scikit-Learn, RandomForest Regression, NLP & Semantic Search, Prompt Engineering
-- **Backend & APIs:** FastAPI, Flask, RESTful APIs, JWT Authentication, Bcrypt Hashing, HTTP Protocols
-- **Automation & Scraping:** BeautifulSoup4, Requests, yt-dlp, Telegram Bot API, Scheduled Cron Pipelines
-- **Data & Databases:** PostgreSQL, SQLite, MongoDB, Pandas, NumPy
-- **DevOps & Cloud:** Git, GitHub, Linux/Bash, Docker, Cloudflare Pages, Vercel, Netlify
+```bash
+python mini-projects/daily-dev/run-tests.py --timeout 60
+```
 
----
+Run an individual smoke test from the repository root with:
 
-## 🚀 Running Locally
+```bash
+python mini-projects/daily-dev/bytes-test.py
+```
 
-The portfolio is engineered as an ultra-fast, zero-dependency static web application:
+Check a CSV file or pipe data through standard input:
 
-1. Clone or download the repository:
-   ```bash
-   git clone https://github.com/mohith-krishnaa/mohithkrishnaa-portfolio.git
-   cd mohithkrishnaa-portfolio
-   ```
+```bash
+python mini-projects/daily-dev/csv-check.py data.csv
+python mini-projects/daily-dev/csv-check.py --no-header data.csv
+```
 
-2. Open `index.html` directly in any modern browser, or run a local web server:
-   ```bash
-   # Python HTTP server
-   python -m http.server 3000
-   ```
-3. Open `http://localhost:3000` in your browser.
+Validate a JSON Lines file or pipe records through standard input:
 
----
+```bash
+python mini-projects/daily-dev/jsonl-check.py events.jsonl
+cat events.jsonl | python mini-projects/daily-dev/jsonl-check.py
+```
 
-## 📬 Contact & Connect
+Or run a smoke test from inside the collection directory:
 
-- **Email:** [puttamohithkrishnaa@gmail.com](mailto:puttamohithkrishnaa@gmail.com)
-- **LinkedIn:** [linkedin.com/in/mohithkrishnaa](https://www.linkedin.com/in/mohithkrishnaa)
-- **GitHub:** [github.com/mohith-krishnaa](https://github.com/mohith-krishnaa)
-- **Live Mirror:** [mohithkrishna.pages.dev](https://mohithkrishna.pages.dev)
+```bash
+cd mini-projects/daily-dev
+python bytes-test.py
+```
+
+Check a `.env` file without printing its values:
+
+```bash
+python mini-projects/daily-dev/env-check.py .env
+python mini-projects/daily-dev/env-check.py < .env
+```
+
+Inspect a ZIP archive before extracting it (this checks member paths, not file contents):
+
+```bash
+python mini-projects/daily-dev/zip-audit.py downloads/archive.zip
+```
+
+## Ideas
+
+- String and text utilities
+- Date/time helpers
+- JSON tools
+- Number and statistics helpers
+- Small algorithms
+- Developer productivity scripts
+- Tiny browser experiments
