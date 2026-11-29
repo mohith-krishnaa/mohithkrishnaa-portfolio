@@ -10,8 +10,11 @@ def _reject_nonstandard_constant(value: str) -> None:
 
 
 def format_json(text: str) -> str:
-    data = json.loads(text, parse_constant=_reject_nonstandard_constant)
-    return json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True)
+    try:
+        data = json.loads(text, parse_constant=_reject_nonstandard_constant)
+        return json.dumps(data, indent=2, ensure_ascii=False, sort_keys=True)
+    except RecursionError as exc:
+        raise ValueError("JSON nesting exceeds supported depth") from exc
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -69,10 +69,22 @@ def test_reports_invalid_json() -> None:
     assert result.stderr.startswith("Invalid JSON:")
 
 
+def test_rejects_excessively_nested_json_without_traceback() -> None:
+    nested = "[" * 10_000 + "0" + "]" * 10_000
+    result = run_cli(input_text=nested)
+    assert result.returncode == 1
+    assert result.stdout == ""
+    assert result.stderr.startswith(
+        "Invalid JSON: JSON nesting exceeds supported depth"
+    )
+    assert "Traceback" not in result.stderr
+
+
 test_formats_sorted_unicode_json()
 test_rejects_nonstandard_numeric_constants()
 test_missing_file_returns_clean_read_error()
 test_invalid_utf8_file_returns_clean_read_error()
 test_rejects_extra_file_arguments()
 test_reports_invalid_json()
+test_rejects_excessively_nested_json_without_traceback()
 print("json-pretty.py smoke tests passed")
