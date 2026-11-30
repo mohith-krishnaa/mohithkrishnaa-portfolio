@@ -42,6 +42,15 @@ def test_reports_inconsistent_row_width() -> None:
     assert "line 3: expected 2 fields, got 1" in result.stdout
 
 
+
+def test_reports_start_line_for_multiline_record() -> None:
+    content = 'name,notes\\nAlice,"first line\\nsecond line",extra\\nBob,ok\\n'
+    result = run_cli(input_text=content)
+    assert result.returncode == 1
+    assert "Inconsistent rows: 1" in result.stdout
+    assert "line 2: expected 2 fields, got 3" in result.stdout
+
+
 def test_no_header_mode_counts_first_row_as_data() -> None:
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / "numbers.csv"
@@ -88,6 +97,7 @@ def test_rejects_malformed_quoting() -> None:
 
 test_valid_quoted_csv_and_multiline_field()
 test_reports_inconsistent_row_width()
+test_reports_start_line_for_multiline_record()
 test_no_header_mode_counts_first_row_as_data()
 test_strips_utf8_bom_from_file()
 test_reads_from_stdin()

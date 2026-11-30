@@ -18,8 +18,11 @@ def inspect_csv(stream: TextIO, has_header: bool = True):
     data_rows = 0
     mismatch_count = 0
     mismatch_examples = []
+    previous_line_num = 0
 
     for row in reader:
+        row_start_line = previous_line_num + 1
+        previous_line_num = reader.line_num
         if not row:
             continue
 
@@ -33,7 +36,7 @@ def inspect_csv(stream: TextIO, has_header: bool = True):
         if len(row) != column_count:
             mismatch_count += 1
             if len(mismatch_examples) < SAMPLE_LIMIT:
-                mismatch_examples.append((reader.line_num, len(row)))
+                mismatch_examples.append((row_start_line, len(row)))
 
     return header, column_count or 0, data_rows, mismatch_count, mismatch_examples
 
