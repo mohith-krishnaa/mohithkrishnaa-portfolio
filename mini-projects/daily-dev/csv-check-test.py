@@ -44,7 +44,7 @@ def test_reports_inconsistent_row_width() -> None:
 
 
 def test_reports_start_line_for_multiline_record() -> None:
-    content = 'name,notes\\nAlice,"first line\\nsecond line",extra\\nBob,ok\\n'
+    content = 'name,notes\nAlice,"first line\nsecond line",extra\nBob,ok\n'
     result = run_cli(input_text=content)
     assert result.returncode == 1
     assert "Inconsistent rows: 1" in result.stdout
