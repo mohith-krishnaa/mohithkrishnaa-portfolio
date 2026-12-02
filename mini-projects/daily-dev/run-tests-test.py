@@ -3,7 +3,7 @@
 import argparse
 import importlib.util
 import io
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 import subprocess
 import tempfile
@@ -66,7 +66,23 @@ def test_runner_records_timeout_and_continues() -> None:
     assert "Failed tests: a-slow-test.py" in output.getvalue()
 
 
+def test_runner_fails_clearly_when_no_tests_exist() -> None:
+    with tempfile.TemporaryDirectory() as directory:
+        previous_root = runner.ROOT
+        runner.ROOT = Path(directory)
+        output = io.StringIO()
+        try:
+            with redirect_stderr(output):
+                status = runner.main([])
+        finally:
+            runner.ROOT = previous_root
+
+    assert status == 1
+    assert output.getvalue().strip() == "No smoke tests found."
+
+
 test_parse_timeout_accepts_positive_finite_values()
 test_parse_timeout_rejects_invalid_values()
 test_runner_records_timeout_and_continues()
+test_runner_fails_clearly_when_no_tests_exist()
 print("run-tests.py smoke tests passed")
