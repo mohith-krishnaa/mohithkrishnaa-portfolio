@@ -44,7 +44,7 @@ def test_runner_records_timeout_and_continues() -> None:
         calls = []
 
         def fake_run(command, cwd, timeout):
-            calls.append(command[1])
+            calls.append((command[1], timeout))
             if command[1] == str(first):
                 raise subprocess.TimeoutExpired(command, timeout)
             return subprocess.CompletedProcess(command, 0)
@@ -60,7 +60,7 @@ def test_runner_records_timeout_and_continues() -> None:
             runner.ROOT = previous_root
 
     assert status == 1
-    assert calls == [str(first), str(second)]
+    assert calls == [(str(first), 0.25), (str(second), 0.25)]
     assert "[TIMEOUT] a-slow-test.py (>0.25s)" in output.getvalue()
     assert "[PASS] b-quick-test.py" in output.getvalue()
     assert "Failed tests: a-slow-test.py" in output.getvalue()
