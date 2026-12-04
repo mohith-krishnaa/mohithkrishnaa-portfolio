@@ -22,10 +22,11 @@ spec.loader.exec_module(runner)
 def test_parse_timeout_accepts_positive_finite_values() -> None:
     assert runner.parse_timeout("0.25") == 0.25
     assert runner.parse_timeout("30") == 30.0
+    assert runner.parse_timeout("1e-3") == 0.001
 
 
 def test_parse_timeout_rejects_invalid_values() -> None:
-    for value in ("0", "-1", "nan", "inf", "not-a-number"):
+    for value in ("0", "-1", "nan", "inf", "1e9999", "not-a-number"):
         try:
             runner.parse_timeout(value)
         except argparse.ArgumentTypeError:
