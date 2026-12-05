@@ -53,6 +53,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[TIMEOUT] {test.name} (>{args.timeout:g}s)")
             failed.append(test.name)
             continue
+        except OSError as error:
+            print(f"[ERROR] {test.name}: could not start ({error})")
+            failed.append(test.name)
+            continue
 
         status = "PASS" if result.returncode == 0 else "FAIL"
         print(f"[{status}] {test.name}")
