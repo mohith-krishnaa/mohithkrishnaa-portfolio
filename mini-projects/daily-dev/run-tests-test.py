@@ -67,6 +67,35 @@ def test_runner_records_timeout_and_continues() -> None:
     assert "Failed tests: a-slow-test.py" in output.getvalue()
 
 
+def test_runner_reports_launch_error_and_continues() -> None:
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        first = root / "a-unlaunchable-test.py"
+        second = root / "b-quick-test.py"
+        first.touch()
+        second.touch()
+
+        def fake_run(command, cwd, timeout):
+            if command[1] == str(first):
+                raise OSError("permission denied")
+            return subprocess.CompletedProcess(command, 0)
+
+        previous_root = runner.ROOT
+        runner.ROOT = root
+        output = io.StringIO()
+        try:
+            with patch.object(runner.subprocess, "run", side_effect=fake_run):
+                with redirect_stdout(output):
+                    status = runner.main([])
+        finally:
+            runner.ROOT = previous_root
+
+    assert status == 1
+    assert "[ERROR] a-unlaunchable-test.py: could not start (permission denied)" in output.getvalue()
+    assert "[PASS] b-quick-test.py" in output.getvalue()
+    assert "Failed tests: a-unlaunchable-test.py" in output.getvalue()
+
+
 def test_runner_fails_clearly_when_no_tests_exist() -> None:
     with tempfile.TemporaryDirectory() as directory:
         previous_root = runner.ROOT
@@ -85,5 +114,6 @@ def test_runner_fails_clearly_when_no_tests_exist() -> None:
 test_parse_timeout_accepts_positive_finite_values()
 test_parse_timeout_rejects_invalid_values()
 test_runner_records_timeout_and_continues()
+test_runner_reports_launch_error_and_continues()
 test_runner_fails_clearly_when_no_tests_exist()
 print("run-tests.py smoke tests passed")
