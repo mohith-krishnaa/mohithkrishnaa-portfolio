@@ -140,8 +140,24 @@ def test_runner_fails_clearly_when_no_tests_exist() -> None:
     assert output.getvalue().strip() == "No smoke tests found."
 
 
+
+def test_runner_rejects_invalid_timeout_at_cli_boundary() -> None:
+    output = io.StringIO()
+    try:
+        with redirect_stderr(output):
+            runner.main(["--timeout", "nan"])
+    except SystemExit as error:
+        assert error.code == 2
+    else:
+        raise AssertionError("Invalid CLI timeout did not exit")
+
+    assert "timeout must be a finite number greater than zero" in output.getvalue()
+
+
+
 test_parse_timeout_accepts_positive_finite_values()
 test_parse_timeout_rejects_invalid_values()
+test_runner_rejects_invalid_timeout_at_cli_boundary()
 test_runner_records_timeout_and_continues()
 test_runner_reports_launch_error_and_continues()
 test_runner_reports_nonzero_exit_and_continues()
