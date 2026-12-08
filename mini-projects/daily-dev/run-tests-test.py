@@ -125,6 +125,29 @@ def test_runner_reports_nonzero_exit_and_continues() -> None:
     assert "Failed tests: a-failing-test.py" in output.getvalue()
 
 
+def test_runner_uses_default_timeout() -> None:
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        test_file = root / "a-quick-test.py"
+        test_file.touch()
+        observed = []
+
+        def fake_run(command, cwd, timeout):
+            observed.append(timeout)
+            return subprocess.CompletedProcess(command, 0)
+
+        previous_root = runner.ROOT
+        runner.ROOT = root
+        try:
+            with patch.object(runner.subprocess, "run", side_effect=fake_run):
+                status = runner.main([])
+        finally:
+            runner.ROOT = previous_root
+
+    assert status == 0
+    assert observed == [runner.DEFAULT_TIMEOUT]
+
+
 def test_runner_fails_clearly_when_no_tests_exist() -> None:
     with tempfile.TemporaryDirectory() as directory:
         previous_root = runner.ROOT
@@ -162,4 +185,5 @@ test_runner_records_timeout_and_continues()
 test_runner_reports_launch_error_and_continues()
 test_runner_reports_nonzero_exit_and_continues()
 test_runner_fails_clearly_when_no_tests_exist()
+test_runner_uses_default_timeout()
 print("run-tests.py smoke tests passed")
