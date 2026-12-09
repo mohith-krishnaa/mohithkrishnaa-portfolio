@@ -178,6 +178,31 @@ def test_runner_rejects_invalid_timeout_at_cli_boundary() -> None:
 
 
 
+def test_runner_discovers_tests_in_sorted_order() -> None:
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        for name in ("z-last-test.py", "a-first-test.py", "m-middle-test.py"):
+            (root / name).touch()
+
+        observed = []
+
+        def fake_run(command, cwd, timeout):
+            observed.append(Path(command[1]).name)
+            return subprocess.CompletedProcess(command, 0)
+
+        previous_root = runner.ROOT
+        runner.ROOT = root
+        try:
+            with patch.object(runner.subprocess, "run", side_effect=fake_run):
+                status = runner.main([])
+        finally:
+            runner.ROOT = previous_root
+
+    assert status == 0
+    assert observed == ["a-first-test.py", "m-middle-test.py", "z-last-test.py"]
+
+
+test_runner_discovers_tests_in_sorted_order()
 test_parse_timeout_accepts_positive_finite_values()
 test_parse_timeout_rejects_invalid_values()
 test_runner_rejects_invalid_timeout_at_cli_boundary()
