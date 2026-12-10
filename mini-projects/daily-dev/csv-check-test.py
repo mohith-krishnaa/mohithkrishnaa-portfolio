@@ -96,7 +96,7 @@ def test_rejects_malformed_quoting() -> None:
 
 
 def test_limits_mismatch_examples_and_reports_remaining_count() -> None:
-    content = "a,b\\n" + "\\n".join(f"bad{i}" for i in range(7)) + "\\n"
+    content = "a,b\n" + "\n".join(f"bad{i}" for i in range(7)) + "\n"
     result = run_cli(input_text=content)
     assert result.returncode == 1
     assert "Inconsistent rows: 7" in result.stdout
