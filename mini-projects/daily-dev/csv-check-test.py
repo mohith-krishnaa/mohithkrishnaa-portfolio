@@ -95,6 +95,15 @@ def test_rejects_malformed_quoting() -> None:
     assert "csv-check:" in result.stderr
 
 
+def test_limits_mismatch_examples_and_reports_remaining_count() -> None:
+    content = "a,b\\n" + "\\n".join(f"bad{i}" for i in range(7)) + "\\n"
+    result = run_cli(input_text=content)
+    assert result.returncode == 1
+    assert "Inconsistent rows: 7" in result.stdout
+    assert result.stdout.count("expected 2 fields") == 5
+    assert "... 2 more" in result.stdout
+
+
 test_valid_quoted_csv_and_multiline_field()
 test_reports_inconsistent_row_width()
 test_reports_start_line_for_multiline_record()
@@ -103,4 +112,5 @@ test_strips_utf8_bom_from_file()
 test_reads_from_stdin()
 test_empty_file_is_valid()
 test_rejects_malformed_quoting()
+test_limits_mismatch_examples_and_reports_remaining_count()
 print("csv-check.py smoke tests passed")
