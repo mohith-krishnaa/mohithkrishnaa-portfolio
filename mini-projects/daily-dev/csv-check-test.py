@@ -113,4 +113,16 @@ test_reads_from_stdin()
 test_empty_file_is_valid()
 test_rejects_malformed_quoting()
 test_limits_mismatch_examples_and_reports_remaining_count()
+
+
+def test_ignores_blank_lines_without_shifting_record_line_numbers() -> None:
+    content = "name,age\\n\\nAlice,20\\n\\nBob\\n"
+    result = run_cli(input_text=content)
+    assert result.returncode == 1
+    assert "Rows: 2" in result.stdout
+    assert "Inconsistent rows: 1" in result.stdout
+    assert "line 5: expected 2 fields, got 1" in result.stdout
+
+
+test_ignores_blank_lines_without_shifting_record_line_numbers()
 print("csv-check.py smoke tests passed")
