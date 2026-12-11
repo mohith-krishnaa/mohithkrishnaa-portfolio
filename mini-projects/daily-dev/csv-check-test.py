@@ -116,7 +116,7 @@ test_limits_mismatch_examples_and_reports_remaining_count()
 
 
 def test_ignores_blank_lines_without_shifting_record_line_numbers() -> None:
-    content = "name,age\\n\\nAlice,20\\n\\nBob\\n"
+    content = "name,age\n\nAlice,20\n\nBob\n"
     result = run_cli(input_text=content)
     assert result.returncode == 1
     assert "Rows: 2" in result.stdout
