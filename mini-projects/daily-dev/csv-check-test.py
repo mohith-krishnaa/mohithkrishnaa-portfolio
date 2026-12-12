@@ -42,7 +42,6 @@ def test_reports_inconsistent_row_width() -> None:
     assert "line 3: expected 2 fields, got 1" in result.stdout
 
 
-
 def test_reports_start_line_for_multiline_record() -> None:
     content = 'name,notes\nAlice,"first line\nsecond line",extra\nBob,ok\n'
     result = run_cli(input_text=content)
@@ -104,17 +103,6 @@ def test_limits_mismatch_examples_and_reports_remaining_count() -> None:
     assert "... 2 more" in result.stdout
 
 
-test_valid_quoted_csv_and_multiline_field()
-test_reports_inconsistent_row_width()
-test_reports_start_line_for_multiline_record()
-test_no_header_mode_counts_first_row_as_data()
-test_strips_utf8_bom_from_file()
-test_reads_from_stdin()
-test_empty_file_is_valid()
-test_rejects_malformed_quoting()
-test_limits_mismatch_examples_and_reports_remaining_count()
-
-
 def test_ignores_blank_lines_without_shifting_record_line_numbers() -> None:
     content = "name,age\n\nAlice,20\n\nBob\n"
     result = run_cli(input_text=content)
@@ -124,5 +112,23 @@ def test_ignores_blank_lines_without_shifting_record_line_numbers() -> None:
     assert "line 5: expected 2 fields, got 1" in result.stdout
 
 
+def test_counts_quoted_empty_field_but_ignores_blank_record() -> None:
+    result = run_cli(input_text='name\n""\n\n')
+    assert result.returncode == 0, result.stderr
+    assert "Rows: 1" in result.stdout
+    assert "Columns: 1" in result.stdout
+    assert "CSV structure is consistent." in result.stdout
+
+
+test_valid_quoted_csv_and_multiline_field()
+test_reports_inconsistent_row_width()
+test_reports_start_line_for_multiline_record()
+test_no_header_mode_counts_first_row_as_data()
+test_strips_utf8_bom_from_file()
+test_reads_from_stdin()
+test_empty_file_is_valid()
+test_rejects_malformed_quoting()
+test_limits_mismatch_examples_and_reports_remaining_count()
 test_ignores_blank_lines_without_shifting_record_line_numbers()
+test_counts_quoted_empty_field_but_ignores_blank_record()
 print("csv-check.py smoke tests passed")
