@@ -30,6 +30,7 @@ The purpose is simple: make small, real improvements regularly instead of creati
 - `diff.py` — show a compact unified diff between two UTF-8 text files.
 - `file-hash.py` — calculate streaming SHA-256 checksums for files or binary stdin.
 - `base64-tool.py` — encode or strictly decode binary-safe Base64 data from a file or standard input.
+- `json-pointer.py` — select a nested JSON value using an RFC 6901 JSON Pointer from a file or standard input.
 - `csv-check.py` — inspect CSV headers and row widths, reporting inconsistent records without loading the whole file.
 - `env-check.py` — check `.env` assignment syntax and duplicate variable names without displaying values.
 - `zip-audit.py` — inspect ZIP member paths for traversal, absolute paths, Windows drive paths, symlink entries, duplicate normalized destinations, and file/directory path conflicts before extraction; it does not scan file contents for malware.
@@ -54,6 +55,7 @@ The purpose is simple: make small, real improvements regularly instead of creati
 - `diff-test.py` — checks added/removed lines, identical files, and missing final newlines in temporary-file diffs.
 - `file-hash-test.py` — checks empty and binary files, chunked hashing, stdin, multiple paths, and file errors.
 - `base64-tool-test.py` — checks binary file round-trips, stdin round-trips, invalid Base64 rejection, and clean missing-file errors.
+- `json-pointer-test.py` — checks nested object/array selection, escaped keys, root selection, invalid pointers, missing values, and strict JSON constants.
 - `env-check-test.py` — checks comments, `export` assignments, invalid lines, duplicate keys, stdin, UTF-8 BOMs, empty files, and unreadable paths without exposing values.
 - `csv-check-test.py` — checks quoted and multiline fields, physical start-line reporting for inconsistent multiline records, headerless input, UTF-8 BOMs, stdin, empty files, and malformed quoting.
 - `url-checker-test.py` — checks supported schemes, missing hosts, whitespace, malformed ports, malformed IPv6 authorities, and CLI exit codes for valid, invalid, and empty input.
@@ -97,6 +99,13 @@ Or run a smoke test from inside the collection directory:
 ```bash
 cd mini-projects/daily-dev
 python bytes-test.py
+```
+
+Select a nested value from JSON using an RFC 6901 pointer:
+
+```bash
+python mini-projects/daily-dev/json-pointer.py /users/0/name data.json
+cat data.json | python mini-projects/daily-dev/json-pointer.py /users/0/name
 ```
 
 Encode or decode Base64 without text-encoding binary input:
