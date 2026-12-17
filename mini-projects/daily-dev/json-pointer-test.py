@@ -63,9 +63,18 @@ def json_equivalent(text, expected):
     return json.loads(text) == expected
 
 
+def test_deeply_nested_json_fails_cleanly():
+    deeply_nested = "[" * 2000 + "0" + "]" * 2000
+    result = run("", deeply_nested)
+    assert result.returncode == 1
+    assert "json-pointer:" in result.stderr
+    assert "Traceback" not in result.stderr
+
+
 if __name__ == "__main__":
     test_object_and_array_selection()
     test_escaped_tokens_and_root_pointer()
     test_rejects_bad_pointer_and_missing_values()
     test_reads_file_and_rejects_nonstandard_constant()
+    test_deeply_nested_json_fails_cleanly()
     print("json-pointer tests passed")
