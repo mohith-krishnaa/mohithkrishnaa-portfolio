@@ -56,7 +56,7 @@ def main(argv: list[str] | None = None) -> int:
         source = Path(args.file).read_text(encoding="utf-8") if args.file else sys.stdin.read()
         document = json.loads(source, parse_constant=reject_constant)
         selected = resolve_pointer(document, args.pointer)
-    except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as error:
+    except (OSError, UnicodeError, json.JSONDecodeError, ValueError, RecursionError) as error:
         print(f"json-pointer: {error}", file=sys.stderr)
         return 1
 
