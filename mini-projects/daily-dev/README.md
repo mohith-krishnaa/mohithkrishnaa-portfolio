@@ -55,7 +55,7 @@ The purpose is simple: make small, real improvements regularly instead of creati
 - `diff-test.py` — checks added/removed lines, identical files, and missing final newlines in temporary-file diffs.
 - `file-hash-test.py` — checks empty and binary files, chunked hashing, stdin, multiple paths, and file errors.
 - `base64-tool-test.py` — checks binary file round-trips, stdin round-trips, invalid Base64 rejection, and clean missing-file errors.
-- `json-pointer-test.py` — checks nested object/array selection, escaped keys, root selection, invalid pointers, missing values, and strict JSON constants.
+- `json-pointer-test.py` — checks nested object/array selection, escaped keys, root selection, invalid pointers, missing values, strict JSON constants, and clean errors for deeply nested input.
 - `env-check-test.py` — checks comments, `export` assignments, invalid lines, duplicate keys, stdin, UTF-8 BOMs, empty files, and unreadable paths without exposing values.
 - `csv-check-test.py` — checks quoted and multiline fields, physical start-line reporting for inconsistent multiline records, headerless input, UTF-8 BOMs, stdin, empty files, and malformed quoting.
 - `url-checker-test.py` — checks supported schemes, missing hosts, whitespace, malformed ports, malformed IPv6 authorities, and CLI exit codes for valid, invalid, and empty input.
