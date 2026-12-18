@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import sys
+from urllib.parse import unquote_to_bytes
 
 
 def reject_constant(value: str):
@@ -11,6 +12,19 @@ def reject_constant(value: str):
 
 
 def resolve_pointer(document, pointer: str):
+    if pointer.startswith("#"):
+        fragment = pointer[1:]
+        for index, char in enumerate(fragment):
+            if char == "%" and (
+                index + 2 >= len(fragment)
+                or any(digit not in "0123456789abcdefABCDEF" for digit in fragment[index + 1:index + 3])
+            ):
+                raise ValueError("invalid percent escape in JSON Pointer fragment")
+        try:
+            pointer = unquote_to_bytes(fragment).decode("utf-8")
+        except UnicodeDecodeError as error:
+            raise ValueError("JSON Pointer fragment is not valid UTF-8") from error
+
     if pointer == "":
         return document
     if not pointer.startswith("/"):
