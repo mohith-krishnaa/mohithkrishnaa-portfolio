@@ -71,10 +71,29 @@ def test_deeply_nested_json_fails_cleanly():
     assert "Traceback" not in result.stderr
 
 
+def test_uri_fragment_form():
+    result = run("#/a%2Fb", '{"a/b":"fragment value"}')
+    assert result.returncode == 0
+    assert result.stdout == '"fragment value"\\n'
+    unicode_result = run("#/%E2%9C%93", '{"✓":true}')
+    assert unicode_result.returncode == 0
+    assert unicode_result.stdout == "true\\n"
+
+
+def test_rejects_malformed_uri_fragment():
+    for pointer in ("#/%", "#/%GG", "#/%FF"):
+        result = run(pointer, '{"key":1}')
+        assert result.returncode == 1
+        assert "json-pointer:" in result.stderr
+        assert "Traceback" not in result.stderr
+
+
 if __name__ == "__main__":
     test_object_and_array_selection()
     test_escaped_tokens_and_root_pointer()
     test_rejects_bad_pointer_and_missing_values()
     test_reads_file_and_rejects_nonstandard_constant()
     test_deeply_nested_json_fails_cleanly()
+    test_uri_fragment_form()
+    test_rejects_malformed_uri_fragment()
     print("json-pointer tests passed")
