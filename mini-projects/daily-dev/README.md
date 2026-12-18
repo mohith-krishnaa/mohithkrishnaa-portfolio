@@ -30,7 +30,7 @@ The purpose is simple: make small, real improvements regularly instead of creati
 - `diff.py` — show a compact unified diff between two UTF-8 text files.
 - `file-hash.py` — calculate streaming SHA-256 checksums for files or binary stdin.
 - `base64-tool.py` — encode or strictly decode binary-safe Base64 data from a file or standard input.
-- `json-pointer.py` — select a nested JSON value using an RFC 6901 JSON Pointer from a file or standard input.
+- `json-pointer.py` — select a nested JSON value using an RFC 6901 JSON Pointer or URI fragment from a file or standard input.
 - `csv-check.py` — inspect CSV headers and row widths, reporting inconsistent records without loading the whole file.
 - `env-check.py` — check `.env` assignment syntax and duplicate variable names without displaying values.
 - `zip-audit.py` — inspect ZIP member paths for traversal, absolute paths, Windows drive paths, symlink entries, duplicate normalized destinations, and file/directory path conflicts before extraction; it does not scan file contents for malware.
@@ -101,10 +101,11 @@ cd mini-projects/daily-dev
 python bytes-test.py
 ```
 
-Select a nested value from JSON using an RFC 6901 pointer:
+Select a nested value from JSON using an RFC 6901 pointer or URI fragment:
 
 ```bash
 python mini-projects/daily-dev/json-pointer.py /users/0/name data.json
+python mini-projects/daily-dev/json-pointer.py '#/users/0/name' data.json
 cat data.json | python mini-projects/daily-dev/json-pointer.py /users/0/name
 ```
 
