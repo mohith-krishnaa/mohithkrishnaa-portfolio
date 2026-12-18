@@ -72,7 +72,7 @@ def test_deeply_nested_json_fails_cleanly():
 
 
 def test_uri_fragment_form():
-    result = run("#/a%2Fb", '{"a/b":"fragment value"}')
+    result = run("#/a~1b", '{"a/b":"fragment value"}')
     assert result.returncode == 0
     assert result.stdout == '"fragment value"\\n'
     unicode_result = run("#/%E2%9C%93", '{"✓":true}')
