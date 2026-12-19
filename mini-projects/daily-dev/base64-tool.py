@@ -18,7 +18,7 @@ def main(argv: list[str] | None = None) -> int:
         result = (
             base64.b64encode(data)
             if args.mode == "encode"
-            else base64.b64decode(data, validate=True)
+            else base64.b64decode(data.translate(None, b" \\t\\r\\n"), validate=True)
         )
     except OSError as error:
         print(f"base64-tool: {error}", file=sys.stderr)
