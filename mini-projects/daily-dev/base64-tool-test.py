@@ -44,6 +44,17 @@ def test_rejects_invalid_base64():
     assert b"invalid Base64 input" in result.stderr
 
 
+def test_decode_accepts_ascii_whitespace():
+    result = run("decode", input_bytes=b"Y Q==\\r\\n")
+    assert result.returncode == 0
+    assert result.stdout == b"a"
+
+
+def test_decode_still_rejects_non_whitespace_garbage():
+    result = run("decode", input_bytes=b"YQ==!")
+    assert result.returncode == 1
+
+
 def test_missing_file_is_reported_cleanly():
     result = run("encode", "/definitely/missing/daily-dev-input.bin")
     assert result.returncode == 1
@@ -54,5 +65,7 @@ if __name__ == "__main__":
     test_encode_and_decode_binary_file()
     test_stdin_round_trip()
     test_rejects_invalid_base64()
+    test_decode_accepts_ascii_whitespace()
+    test_decode_still_rejects_non_whitespace_garbage()
     test_missing_file_is_reported_cleanly()
     print("base64-tool tests passed")
