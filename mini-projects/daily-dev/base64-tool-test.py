@@ -45,7 +45,7 @@ def test_rejects_invalid_base64():
 
 
 def test_decode_accepts_ascii_whitespace():
-    result = run("decode", input_bytes=b"Y Q==\\r\\n")
+    result = run("decode", input_bytes=b"Y Q==\r\n")
     assert result.returncode == 0
     assert result.stdout == b"a"
 
