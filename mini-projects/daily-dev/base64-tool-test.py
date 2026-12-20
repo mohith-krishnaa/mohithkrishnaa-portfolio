@@ -55,6 +55,16 @@ def test_decode_still_rejects_non_whitespace_garbage():
     assert result.returncode == 1
 
 
+def test_decode_accepts_tabs_but_rejects_other_controls():
+    tabbed = run("decode", input_bytes=b"Y\\tQ==")
+    assert tabbed.returncode == 0
+    assert tabbed.stdout == b"a"
+
+    for control in (b"\\v", b"\\f"):
+        result = run("decode", input_bytes=b"YQ==" + control)
+        assert result.returncode == 1
+
+
 def test_missing_file_is_reported_cleanly():
     result = run("encode", "/definitely/missing/daily-dev-input.bin")
     assert result.returncode == 1
