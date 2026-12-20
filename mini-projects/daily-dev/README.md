@@ -29,7 +29,7 @@ The purpose is simple: make small, real improvements regularly instead of creati
 - `iso-date.py` — normalize ISO 8601 date/time input to a consistent UTC representation.
 - `diff.py` — show a compact unified diff between two UTF-8 text files.
 - `file-hash.py` — calculate streaming SHA-256 checksums for files or binary stdin.
-- `base64-tool.py` — encode or strictly decode binary-safe Base64 data from a file or standard input, allowing ASCII whitespace in encoded input.
+- `base64-tool.py` — encode or strictly decode binary-safe Base64 data from a file or standard input, ignoring only ASCII space, tab, carriage return, and line feed during decoding.
 - `json-pointer.py` — select a nested JSON value using an RFC 6901 JSON Pointer or URI fragment from a file or standard input.
 - `csv-check.py` — inspect CSV headers and row widths, reporting inconsistent records without loading the whole file.
 - `env-check.py` — check `.env` assignment syntax and duplicate variable names without displaying values.
@@ -54,7 +54,7 @@ The purpose is simple: make small, real improvements regularly instead of creati
 - `line-ending-normalizer-test.py` — checks mixed line endings, LF/CRLF output, empty input, and invalid newline styles.
 - `diff-test.py` — checks added/removed lines, identical files, and missing final newlines in temporary-file diffs.
 - `file-hash-test.py` — checks empty and binary files, chunked hashing, stdin, multiple paths, and file errors.
-- `base64-tool-test.py` — checks binary file round-trips, stdin round-trips, ASCII-whitespace handling, invalid Base64 rejection, and clean missing-file errors.
+- `base64-tool-test.py` — checks binary file round-trips, stdin round-trips, accepted ASCII whitespace, rejection of other control characters and invalid Base64, and clean missing-file errors.
 - `json-pointer-test.py` — checks nested object/array selection, escaped keys, root selection, invalid pointers, missing values, strict JSON constants, and clean errors for deeply nested input.
 - `env-check-test.py` — checks comments, `export` assignments, invalid lines, duplicate keys, stdin, UTF-8 BOMs, empty files, and unreadable paths without exposing values.
 - `csv-check-test.py` — checks quoted and multiline fields, physical start-line reporting for inconsistent multiline records, headerless input, UTF-8 BOMs, stdin, empty files, and malformed quoting.
