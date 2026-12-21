@@ -56,11 +56,11 @@ def test_decode_still_rejects_non_whitespace_garbage():
 
 
 def test_decode_accepts_tabs_but_rejects_other_controls():
-    tabbed = run("decode", input_bytes=b"Y\\tQ==")
+    tabbed = run("decode", input_bytes=b"Y\tQ==")
     assert tabbed.returncode == 0
     assert tabbed.stdout == b"a"
 
-    for control in (b"\\v", b"\\f"):
+    for control in (b"\v", b"\f"):
         result = run("decode", input_bytes=b"YQ==" + control)
         assert result.returncode == 1
 
@@ -77,5 +77,6 @@ if __name__ == "__main__":
     test_rejects_invalid_base64()
     test_decode_accepts_ascii_whitespace()
     test_decode_still_rejects_non_whitespace_garbage()
+    test_decode_accepts_tabs_but_rejects_other_controls()
     test_missing_file_is_reported_cleanly()
     print("base64-tool tests passed")
