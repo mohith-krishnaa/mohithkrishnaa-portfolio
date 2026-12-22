@@ -65,6 +65,14 @@ def test_decode_accepts_tabs_but_rejects_other_controls():
         assert result.returncode == 1
 
 
+
+def test_decode_rejects_invalid_padding_and_non_ascii_whitespace():
+    for malformed in (b"YQ=", b"YQ====", b"YQ==\\xc2\\xa0"):
+        result = run("decode", input_bytes=malformed)
+        assert result.returncode == 1
+        assert b"invalid Base64 input" in result.stderr
+
+
 def test_missing_file_is_reported_cleanly():
     result = run("encode", "/definitely/missing/daily-dev-input.bin")
     assert result.returncode == 1
@@ -78,5 +86,6 @@ if __name__ == "__main__":
     test_decode_accepts_ascii_whitespace()
     test_decode_still_rejects_non_whitespace_garbage()
     test_decode_accepts_tabs_but_rejects_other_controls()
+    test_decode_rejects_invalid_padding_and_non_ascii_whitespace()
     test_missing_file_is_reported_cleanly()
     print("base64-tool tests passed")
