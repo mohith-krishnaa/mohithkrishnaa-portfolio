@@ -67,7 +67,7 @@ def test_decode_accepts_tabs_but_rejects_other_controls():
 
 
 def test_decode_rejects_invalid_padding_and_non_ascii_whitespace():
-    for malformed in (b"YQ=", b"YQ====", b"YQ==\\xc2\\xa0"):
+    for malformed in (b"YQ=", b"YQ====", b"YQ==\xc2\xa0"):
         result = run("decode", input_bytes=malformed)
         assert result.returncode == 1
         assert b"invalid Base64 input" in result.stderr
