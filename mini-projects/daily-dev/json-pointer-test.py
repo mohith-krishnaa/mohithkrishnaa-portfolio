@@ -35,7 +35,11 @@ def test_escaped_tokens_and_root_pointer():
 
 
 def test_rejects_bad_pointer_and_missing_values():
-    for pointer in ("users/0", "/missing", "/items/01", "/items/-", "/items/+1", "/items/١", "/bad~2escape"):
+    invalid_pointers = (
+        "users/0", "/missing", "/items/01", "/items/-",
+        "/items/+1", "/items/١", "/bad~2escape",
+    )
+    for pointer in invalid_pointers:
         result = run(pointer, '{"items":[1]}')
         assert result.returncode == 1
         assert "json-pointer:" in result.stderr
