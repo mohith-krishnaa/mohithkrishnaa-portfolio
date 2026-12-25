@@ -92,6 +92,14 @@ def test_rejects_malformed_uri_fragment():
         assert "Traceback" not in result.stderr
 
 
+
+def test_deeply_nested_output_fails_cleanly():
+    nested = "[" * 950 + "0" + "]" * 950
+    result = run("", nested)
+    assert result.returncode == 1
+    assert "json-pointer:" in result.stderr
+    assert "Traceback" not in result.stderr
+
 if __name__ == "__main__":
     test_object_and_array_selection()
     test_escaped_tokens_and_root_pointer()
@@ -100,4 +108,5 @@ if __name__ == "__main__":
     test_deeply_nested_json_fails_cleanly()
     test_uri_fragment_form()
     test_rejects_malformed_uri_fragment()
+    test_deeply_nested_output_fails_cleanly()
     print("json-pointer tests passed")
