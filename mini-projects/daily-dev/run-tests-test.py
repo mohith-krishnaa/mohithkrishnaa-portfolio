@@ -96,7 +96,6 @@ def test_runner_reports_launch_error_and_continues() -> None:
     assert "Failed tests: a-unlaunchable-test.py" in output.getvalue()
 
 
-
 def test_runner_reports_nonzero_exit_and_continues() -> None:
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
@@ -120,7 +119,7 @@ def test_runner_reports_nonzero_exit_and_continues() -> None:
             runner.ROOT = previous_root
 
     assert status == 1
-    assert "[FAIL] a-failing-test.py" in output.getvalue()
+    assert "[FAIL] a-failing-test.py (exit code 2)" in output.getvalue()
     assert "[PASS] b-quick-test.py" in output.getvalue()
     assert "Failed tests: a-failing-test.py" in output.getvalue()
 
@@ -163,7 +162,6 @@ def test_runner_fails_clearly_when_no_tests_exist() -> None:
     assert output.getvalue().strip() == "No smoke tests found."
 
 
-
 def test_runner_rejects_invalid_timeout_at_cli_boundary() -> None:
     output = io.StringIO()
     try:
@@ -175,7 +173,6 @@ def test_runner_rejects_invalid_timeout_at_cli_boundary() -> None:
         raise AssertionError("Invalid CLI timeout did not exit")
 
     assert "timeout must be a finite number greater than zero" in output.getvalue()
-
 
 
 def test_runner_discovers_tests_in_sorted_order() -> None:
