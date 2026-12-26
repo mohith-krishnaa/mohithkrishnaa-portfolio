@@ -58,9 +58,10 @@ def main(argv: list[str] | None = None) -> int:
             failed.append(test.name)
             continue
 
-        status = "PASS" if result.returncode == 0 else "FAIL"
-        print(f"[{status}] {test.name}")
-        if result.returncode != 0:
+        if result.returncode == 0:
+            print(f"[PASS] {test.name}")
+        else:
+            print(f"[FAIL] {test.name} (exit code {result.returncode})")
             failed.append(test.name)
 
     if failed:
