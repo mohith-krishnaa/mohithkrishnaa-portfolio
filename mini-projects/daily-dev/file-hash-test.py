@@ -38,12 +38,15 @@ def test_stream_hashing_and_chunk_size_validation() -> None:
     stream = io.BytesIO(content)
     assert module.sha256_stream(stream, chunk_size=3) == hashlib.sha256(content).hexdigest()
 
-    try:
-        module.sha256_stream(io.BytesIO(content), chunk_size=0)
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("A zero chunk size must raise ValueError")
+    for chunk_size in (0, -1):
+        try:
+            module.sha256_stream(io.BytesIO(content), chunk_size=chunk_size)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(
+                f"A chunk size of {chunk_size} must raise ValueError"
+            )
 
 
 def test_cli_hashes_multiple_files() -> None:
