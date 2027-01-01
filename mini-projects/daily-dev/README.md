@@ -53,7 +53,7 @@ The purpose is simple: make small, real improvements regularly instead of creati
 - `iso-date-test.py` — checks timezone-aware, UTC, and leap-day ISO 8601 input.
 - `line-ending-normalizer-test.py` — checks mixed line endings, LF/CRLF output, empty input, and invalid newline styles.
 - `diff-test.py` — checks added/removed lines, identical files, and missing final newlines in temporary-file diffs.
-- `file-hash-test.py` — checks empty and binary files, chunked hashing, stdin, multiple paths, and file errors.
+- `file-hash-test.py` — checks empty and binary files, chunked hashing, zero and negative chunk-size rejection, stdin, repeated stdin-marker rejection, multiple paths, and file errors.
 - `base64-tool-test.py` — checks binary file round-trips, stdin round-trips, accepted ASCII whitespace, rejection of other control characters and invalid Base64, and clean missing-file errors.
 - `json-pointer-test.py` — checks nested object/array selection, escaped keys, root selection, invalid pointers and array indexes (including leading zeros, signs, non-ASCII digits, and the `-` append token), missing values, strict JSON constants, and clean errors for deeply nested input and output.
 - `env-check-test.py` — checks comments, `export` assignments, invalid lines, duplicate keys, stdin, UTF-8 BOMs, empty files, and unreadable paths without exposing values.
