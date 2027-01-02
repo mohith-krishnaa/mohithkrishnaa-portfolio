@@ -99,6 +99,26 @@ def test_cli_reports_missing_files_and_continues() -> None:
         assert f"file-hash: {missing}:" in result.stderr
 
 
+
+def test_cli_reports_directory_paths_and_continues() -> None:
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory)
+        existing = root / "present.txt"
+        existing.write_text("available", encoding="utf-8")
+        result = subprocess.run(
+            [sys.executable, "-S", str(MODULE_PATH), str(root), str(existing)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert result.returncode == 1
+        assert result.stdout == (
+            f"{hashlib.sha256(b'available').hexdigest()}  {existing}\\n"
+        )
+        assert f"file-hash: {root}:" in result.stderr
+
+
+
 def test_cli_rejects_repeated_stdin_marker() -> None:
     result = subprocess.run(
         [sys.executable, "-S", str(MODULE_PATH), "-", "-"],
@@ -117,5 +137,6 @@ test_stream_hashing_and_chunk_size_validation()
 test_cli_hashes_multiple_files()
 test_cli_reads_binary_stdin()
 test_cli_reports_missing_files_and_continues()
+test_cli_reports_directory_paths_and_continues()
 test_cli_rejects_repeated_stdin_marker()
 print("file-hash.py smoke tests passed")
